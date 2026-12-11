@@ -101,7 +101,7 @@ curl -fsSL https://raw.githubusercontent.com/WaytoAIC/1688-price-finder/main/ins
 固定版本（v0.1.x 只支持 Claude 引擎）：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/WaytoAIC/1688-price-finder/v0.1.0/install.sh | bash -s -- --ref v0.1.0
+curl -fsSL https://raw.githubusercontent.com/WaytoAIC/1688-price-finder/v0.2.0/install.sh | bash -s -- --ref v0.2.0
 ```
 
 其他位置：`--target openclaw` / `--dest <目录>`。
@@ -168,7 +168,7 @@ curl -fsSL https://raw.githubusercontent.com/WaytoAIC/1688-price-finder/main/ins
 curl -fsSL https://raw.githubusercontent.com/WaytoAIC/1688-price-finder/main/install.sh | bash
 ```
 
-Pin a version with `--ref v0.1.1` (v0.1.x is Claude-only); install elsewhere with `--target openclaw` or `--dest <dir>`.
+Pin a version with `--ref v0.2.0` (v0.1.x is Claude-only); install elsewhere with `--target openclaw` or `--dest <dir>`.
 
 The checker picks its engine automatically: `codex exec` when run inside Codex or installed in Codex's skills folder, otherwise `claude -p`. Override with `PRICE1688_ENGINE=codex|claude`. The Codex engine defaults to `gpt-6.2-sol`; set `PRICE1688_MODEL` if your account lacks it, and `PRICE1688_CODEX_USER_CONFIG=1` if you use a custom model provider. Codex's default sandbox blocks network access, so allow the command to run outside it when asked.
 
