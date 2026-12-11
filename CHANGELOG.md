@@ -2,6 +2,23 @@
 
 ## [Unreleased]
 
+### Added
+
+- Codex engine: title facts, search keywords and the listing check can run on `codex exec`, so Codex users no longer need Claude Code. Picked automatically inside Codex or when installed in Codex's skills folder; `PRICE1688_ENGINE=codex|claude` overrides. Claude Code users see no change
+- The Codex child process runs read-only in an empty directory with shell, web search, plugins and your own config turned off, because listing titles are untrusted text. `PRICE1688_CODEX_USER_CONFIG=1` loads your config for custom model providers
+- `agents/openai.yaml` for the Codex skill list; per-engine eval baseline `evals/baseline-codex.json` (`gpt-6.2-sol`, medium: false-pass 0/11, false-reject 1/9)
+
+### Changed
+
+- Copies already installed under `~/.codex/skills` switch from `claude -p` to `codex exec` on upgrade. Set `PRICE1688_ENGINE=claude` to keep the old behaviour
+
+### 中文
+
+- 新增 Codex 引擎：读标题、写搜索词、逐条核对可以走 `codex exec`，Codex 用户不再需要装 Claude Code。在 Codex 里运行或装在 Codex 的 skills 目录时自动选用，`PRICE1688_ENGINE=codex|claude` 可指定；Claude Code 用户没有变化
+- 货盘标题是外部文本，所以 Codex 子进程只读、在空目录里跑，关掉命令行、联网搜索、插件，也不读你的个人配置；用自定义模型服务商的设 `PRICE1688_CODEX_USER_CONFIG=1`
+- 新增 `agents/openai.yaml`（Codex 技能列表里的显示信息）和 Codex 单独的评测基线 `evals/baseline-codex.json`（`gpt-6.2-sol`、medium：错放 0/11，错杀 1/9）
+- 注意：以前装在 `~/.codex/skills` 的，升级后会从 `claude -p` 换成 `codex exec`；想保持原样就设 `PRICE1688_ENGINE=claude`
+
 ## [0.1.1] - 2026-11-25
 
 ### Changed

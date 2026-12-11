@@ -3,6 +3,7 @@
 
   python3 evals/run_eval.py                    # 默认模型(PRICE1688_MODEL)
   python3 evals/run_eval.py --model claude-sonnet-4-6
+  PRICE1688_ENGINE=codex python3 evals/run_eval.py    # 测 Codex 引擎(基线单独记在 baseline-codex.json)
   python3 evals/run_eval.py --set-baseline     # 把这次结果记为基线
 
 主指标 错放率 = 应不通过却判通过 / 应不通过总数(错放一条 = 一条点开是别的货的链接 + 一个错的成本)。
@@ -37,7 +38,9 @@ def main():
         cand = [{'id': 'c1', '标题': c['候选']['标题'], '价格': c['候选'].get('价格'), '起订量': None}]
         core.judge(c['需求'], cand)
         c['判'], c['理由'] = cand[0]['核对'], cand[0]['核对理由']
-    res = {'时间': datetime.now().isoformat(timespec='seconds'), '模型': llm.MODEL}
+    res = {'时间': datetime.now().isoformat(timespec='seconds'), '引擎': llm.ENGINE, '模型': llm.MODEL}
+    if llm.ENGINE == 'codex':
+        res['推理强度'] = llm.EFFORT
     for tag in ('冻结', '滚动'):
         cs = [c for c in cases if c['集'] == tag]
         if not cs:
@@ -56,7 +59,7 @@ def main():
     os.makedirs(os.path.join(D, 'outputs'), exist_ok=True)
     with open(os.path.join(D, 'outputs', res['时间'].replace(':', '') + '.json'), 'w') as fp:
         json.dump({**res, '明细': cases}, fp, ensure_ascii=False, indent=1)
-    base = os.path.join(D, 'baseline.json')
+    base = os.path.join(D, 'baseline.json' if llm.ENGINE == 'claude' else f'baseline-{llm.ENGINE}.json')
     if a.set_baseline:
         json.dump(res, open(base, 'w'), ensure_ascii=False, indent=1)
         print('已记为基线')

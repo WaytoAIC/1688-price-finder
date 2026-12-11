@@ -1,0 +1,4 @@
+interface:
+  display_name: "1688 查价"
+  short_description: "1688 双路找货、AI 核对同款，拉阶梯价和 SKU 价，定出采购成本"
+  default_prompt: "用 $1688查价 查一下这个品在 1688 多少钱："

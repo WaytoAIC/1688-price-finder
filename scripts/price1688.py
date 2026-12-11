@@ -160,7 +160,7 @@ def main():
     args = ap.parse_args()
     if args.cmd == 'find' and not (args.need or args.title):
         ap.error('find 要给 --need(要找什么)或 --title(竞品标题)')
-    print(f'预计 sorftime 配额 ≤{estimate(args)} req(核对与读标题调 Claude)')
+    print(f'预计 sorftime 配额 ≤{estimate(args)} req(核对与读标题调 {llm.ENGINE} / {llm.MODEL})')
     if args.dry_run:
         return
     slug = re.sub(r'[^\w一-龥-]+', '_', str(getattr(args, 'target', '') or args.need or args.title or ''))[:24]

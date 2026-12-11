@@ -148,4 +148,5 @@ fi
 
 echo "Installed $SKILL_NAME to: $INSTALL_DIR"
 echo "If your app caches skills, restart it to pick up the latest version."
-echo "Requires: sorftime CLI (sorftime add <name> <API Key>) and a logged-in Claude Code CLI (claude -p)."
+echo "Requires: sorftime CLI (sorftime add <name> <API Key>) and a logged-in Codex CLI or Claude Code CLI."
+echo "Engine: codex inside Codex, claude elsewhere. Override with PRICE1688_ENGINE=codex|claude."
