@@ -12,7 +12,7 @@
   python3 scripts/price1688.py find --title "<竞品英文标题>" --price 26.99      # 完整五步:含成本档与采购成本
   python3 scripts/price1688.py keyword "帆布 拉链 化妆包" --need "空白帆布拉链化妆包"
   python3 scripts/price1688.py category 收纳盒 --min-sales 100 --price-max 30 --need "..."
-  python3 scripts/price1688.py offer https://detail.1688.com/offer/736375408174.html
+  python3 scripts/price1688.py offer https://detail.1688.com/offer/000000000001.html   # 编号换成你要看的
 
 结果写到 ./price1688-runs/<日期>/<编号>/:result.csv/json(前几家)、candidates.json(全部候选+核对理由)、
 各接口原始响应。价格是 1688 面价:不含定制、打样、运费,不等于到手成本。

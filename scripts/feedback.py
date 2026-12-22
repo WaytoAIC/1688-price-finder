@@ -2,7 +2,7 @@
 """负反馈闭环:人发现 AI 找错了 → 记一条 → 定期看错因 → 进评测集 → 改提示词/规则前后跑评测。
 
   python3 scripts/feedback.py add <run目录> --rank 1 --label 错款 --note "要硅胶,来的是塑料"
-  python3 scripts/feedback.py add <run目录> --offer 736375408174 --label 货对
+  python3 scripts/feedback.py add <run目录> --offer 000000000001 --label 货对
   python3 scripts/feedback.py report [--days 30]        # 按错因计数 + 抽检错放率
   python3 scripts/feedback.py to-eval                  # 人确认过的反馈 → evals/cases-rolling.json
 

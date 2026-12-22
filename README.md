@@ -120,7 +120,7 @@ curl -fsSL https://raw.githubusercontent.com/WaytoAIC/1688-price-finder/v0.2.1/i
 
 ```bash
 cd ~/.codex/skills/1688-price-finder     # Claude Code 用户换成 ~/.claude/skills/1688-price-finder
-python3 scripts/price1688.py offer https://detail.1688.com/offer/736375408174.html          # 2 req
+python3 scripts/price1688.py offer https://detail.1688.com/offer/000000000001.html          # 2 req，000000000001 换成你要看的商品编号 / use a real offer ID
 python3 scripts/price1688.py find --need "空白帆布拉链化妆包" --detail 2                     # 约 6 req
 python3 scripts/price1688.py find --title "<竞品英文标题>" --price 19.99                     # 完整五步
 ```

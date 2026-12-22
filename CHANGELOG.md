@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- Example commands in `README.md`, `scripts/price1688.py` and `scripts/feedback.py` now use a placeholder offer ID (`000000000001`) instead of a real listing. Replace it with the offer you want to check. No behaviour change
+
+### 中文
+
+- `README.md`、`scripts/price1688.py`、`scripts/feedback.py` 的示例命令改用占位编号 `000000000001`，不再写一家真实货源；用的时候换成你要看的商品编号。功能没有变化
+
 ## [0.2.1] - 2026-12-22
 
 ### Fixed
