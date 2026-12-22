@@ -147,17 +147,18 @@ def state_of(cands):
 
 def purchase_cost(pick_price, price_usd, tier, pack, fx):
     """首选那家首单档价 → 套装换算 → 先验区间校验。返回 (成本元, 来源, 说明[])。
-      套装:单件价×件数 ≤ 售价×0.8 → 按"单件×N 件装"(悲观);否则认为货盘价已是整套价
+      套装:一个报价买到几件没核过,一律按单件价×件数(悲观)。乘出来再贵也不许反过来猜"这是整套价"、只记一个单价——
+           那样越贵的品越像便宜货;超过售价 80% 时多写一句提醒,让人询盘先问一套几件
       区间:成本/售价 落在 [下限×0.5, 上限×1.5] 之外 → 多半搜错规格或件数,弃实测用上限(来源=推算)
       没有核对通过的价 → 直接用上限(来源=推算)"""
     rev = price_usd * fx
     lo, hi = tiers()[tier]['band']
     notes = []
     if pick_price:
-        cost, src = pick_price, '1688实价'
-        if pack > 1:
-            whole = pick_price * pack
-            cost, src = (whole, f'1688单件×{pack}件装') if whole <= rev * 0.8 else (pick_price, '1688按整套价')
+        cost, src = pick_price * pack, (f'1688单件×{pack}件装' if pack > 1 else '1688实价')
+        if pack > 1 and cost > rev * 0.8:
+            notes.append(f'一个报价买到几件没核过,按单件 ¥{pick_price:g}×{pack}=¥{cost:g} 算,超过售价 80%;'
+                         '可能是整套价,询盘先核一套几件')
         share = cost / rev if rev else 0
         if lo * 0.5 <= share <= hi * 1.5:
             return round(cost, 2), src, notes

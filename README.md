@@ -135,11 +135,13 @@ python3 scripts/price1688.py find --title "<竞品英文标题>" --price 19.99  
 | `scripts/config/cost_tiers.json` | 8 个成本档的「采购价占售价」先验区间——**按你自己的品类校准** |
 | `scripts/feedback.py` | 负反馈台账：记错 → 按错因统计 → 进评测集 |
 | `evals/` | 核对器评测：20 条自拟示例 + 你自己的滚动集 |
+| `tests/` | 定采购成本的测试，不联网不花配额：`python3 -m unittest discover -s tests` |
 
 ## 准确率与局限
 
 - 我们内部 115 条真实标注上（Claude 引擎；Codex 引擎还没在这批上测过，自带的 20 条评测上是错放 0/11、错杀 1/9）：核对器错放率（错货判成对）约 2%，错杀率（对货没判通过）30–45%。错杀多是标题信息不够被判"待人核"，代价是多看一眼
 - 结果只能当初筛，**下单前必须人看**；「未找到现货」不等于 1688 真没有，可能只是标题写法不同
+- 多件装一律按"单件价 × 件数"算，因为一个报价买到几件没核过。真按整套标价的货会算贵，多半落到"推算"（区间上限，不是实价）；乘出来超过售价 80% 时会提醒「询盘先核一套几件」
 - 价格是 1688 面价，不含定制、打样、运费；包装尺寸重量多为商家自填
 - 自带的评测集是自拟的通用商品，用来跑通流程；真实效果请用你自己的反馈攒滚动集来测
 
@@ -191,6 +193,7 @@ Results go to `price1688-runs/<date>/<id>/` (`result.csv`, `result.json`, `candi
 
 - On our internal 115 labelled rows (Claude engine; the Codex engine has not been run on them, and scores 0/11 false-pass, 1/9 false-reject on the bundled 20) the checker's false-pass rate (wrong item judged right) is about 2%; its false-reject rate is 30–45%, mostly titles too vague to decide, which only costs a second look
 - Treat results as a first screen — **a person must look before ordering**. "No stock found" does not prove 1688 has none
+- Multi-packs are always costed as unit price × pack count, because the tool does not check how many pieces one quoted price buys. Goods really priced by the set come out too expensive and usually fall back to an estimate (the band's upper limit, not a real price); when the total passes 80% of the selling price, the notes tell you to ask the supplier how many pieces are in a set
 - Prices are 1688 list prices, excluding customisation, samples and freight; package size/weight is seller-entered
 - The bundled eval set (20 self-written generic cases) only proves the pipeline runs; build your own rolling set from feedback (`scripts/feedback.py`) to measure real accuracy
 

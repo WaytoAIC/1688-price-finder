@@ -1,5 +1,24 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- Step 5 (purchase cost) no longer mistakes a unit price for the price of a whole pack. When unit price × pack count passed 80% of the selling price, the old rule assumed the listing price already covered the full pack and recorded a single unit price, so the dearer the item, the cheaper it looked. Multi-packs are now always unit price × pack count. The cost-tier band check is unchanged and decides the rest: inside the band the total is used, outside it the band's upper limit is used and marked as an estimate (`推算`). Example in the multi-pack tier: 12 pieces at ¥15 each, sold for $20 (¥140). A pack costs ¥180; the old version recorded ¥15, this one records the upper limit, ¥39.2, as an estimate
+- When that total passes 80% of the selling price, the notes now say it may be a set price and to ask the supplier how many pieces are in a set. Goods really priced by the set come out too expensive, mostly as estimates; that costs one question, while the old error could pass a losing product
+- Recalculate two kinds of results saved by v0.1.0–v0.2.0: those with the source `1688按整套价`, and multi-packs in the heavy-goods tier (`大件重货`) marked `推算`, a few of which now keep the real total. With the default bands every other cost stays the same
+
+### Added
+
+- `tests/test_purchase_cost.py` for step 5, including a grid comparison against the v0.2.0 rule. Runs offline: `python3 -m unittest discover -s tests`
+
+### 中文
+
+- 修复第⑤步定采购成本：不再把单件价当成整套价。旧规则在"单件价 × 件数"超过售价 80% 时，就认为货盘价已经是整套的价、只记一个单价，结果越贵的品越像便宜货。现在多件装一律按"单件价 × 件数"算；成本档区间校验没动，算出来在区间内就用，出了区间改用区间上限、标"推算"。例（多件套批量包）：12 件装、单件 ¥15、售价 $20（¥140），一套要 ¥180；旧版记成 ¥15，现在记区间上限 ¥39.2、标"推算"
+- 乘出来超过售价 80% 时，说明里提醒「可能是整套价，询盘先核一套几件」。真按整套标价的货会算贵，多半落到"推算"：代价是多问一句，旧规则的代价是把亏钱的品当成能做
+- v0.1.0–v0.2.0 存下的结果有两种要重算：来源写着「1688按整套价」的；成本档是大件重货、来源写着「推算」的多件装（其中少数现在会按乘出来的实价记）。成本档用默认区间的，其他成本不变
+- 新增 `tests/test_purchase_cost.py`，只测第⑤步，含和 v0.2.0 规则的网格对照，不联网：`python3 -m unittest discover -s tests`
+
 ## [0.2.0] - 2026-12-11
 
 ### Added
